@@ -1,0 +1,13 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight, CalendarDays, FileText, Settings2, ShieldCheck, Users } from "lucide-react";
+import { db } from "@/lib/db";
+import { EventTabs } from "@/components/EventTabs";
+
+export default async function EventPage({ params }: { params: Promise<{ eventId: string }> }) {
+  const { eventId } = await params;
+  const event = db.prepare("SELECT * FROM events WHERE id=? AND active=1").get(eventId) as { id: string; name: string; date: string; venue: string; questions: string; waiver_version: string } | undefined;
+  if (!event) notFound();
+  const count = db.prepare("SELECT COUNT(*) AS total FROM registrants WHERE event_id=? AND deleted_at IS NULL").get(eventId) as { total: number };
+  return <><Link href="/admin/events" className="back-link"><ArrowLeft size={15}/> All events</Link><div className="event-heading"><div><span className="eyebrow">EVENT WORKSPACE</span><h1>{event.name}</h1><p><CalendarDays size={15}/>{new Intl.DateTimeFormat("en-SG", { dateStyle: "long" }).format(new Date(event.date))}<span>·</span>{event.venue}</p></div><Link className="button button-dark" href={`/admin/events/${event.id}/registrants`}><Users size={16}/> Manage registrants</Link></div><EventTabs eventId={event.id}/><div className="event-overview-grid"><section className="profile-card"><span className="eyebrow">OVERVIEW</span><h2>Event snapshot</h2><div className="event-stat-row"><div><span>Registrants</span><strong>{count.total}</strong></div><div><span>Registration form</span><strong>{(JSON.parse(event.questions) as unknown[]).length} questions</strong></div><div><span>Waiver version</span><strong>{event.waiver_version}</strong></div></div><p className="small-muted">Registrations remain associated with this event, and submitted form answers retain their original question text and type.</p></section><section className="event-shortcuts"><Link href={`/admin/events/${event.id}/registrants`}><span><Users size={18}/></span><div><strong>Registrants</strong><small>Review full participant profiles</small></div><ArrowUpRight size={15}/></Link><Link href={`/admin/events/${event.id}/form-builder`}><span><FileText size={18}/></span><div><strong>Form Builder</strong><small>Review this event’s registration questions</small></div><ArrowUpRight size={15}/></Link><Link href={`/admin/events/${event.id}/waiver`}><span><ShieldCheck size={18}/></span><div><strong>Waiver</strong><small>Review waiver version information</small></div><ArrowUpRight size={15}/></Link><Link href={`/admin/events/${event.id}/settings`}><span><Settings2 size={18}/></span><div><strong>Settings</strong><small>Event configuration</small></div><ArrowUpRight size={15}/></Link></section></div></>;
+}

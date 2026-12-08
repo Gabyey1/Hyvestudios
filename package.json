@@ -1,0 +1,28 @@
+{
+  "name": "hyvestudios-registrant-admin",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "admin:hash-password": "node scripts/hash-password.mjs"
+  },
+  "dependencies": {
+    "jose": "^6.2.3",
+    "lucide-react": "^0.468.0",
+    "next": "^16.2.10",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "resend": "^6.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}

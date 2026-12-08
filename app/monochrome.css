@@ -1,0 +1,75 @@
+:root {
+  --ink: #111;
+  --muted: #666;
+  --line: #dedede;
+  --paper: #fff;
+  --canvas: #f5f5f5;
+  --green: #111;
+  --green-deep: #000;
+  --green-soft: #f0f0f0;
+  --gold: #777;
+  --red: #222;
+  --amber: #555;
+  --shadow: 0 16px 44px #00000012;
+  accent-color: #111;
+}
+
+html, body { background: #f5f5f5; color: #111; }
+.sidebar { background: #080808; color: #eee; }
+.brand, .brand small, .nav-label, .side-nav a, .admin-copy span, .icon-action { color: #d0d0d0; }
+.brand-mark { border-color: #777; color: #fff; background: #1c1c1c; }
+.side-nav a.active { background: #252525; color: #fff; box-shadow: inset 3px 0 #fff; }
+.side-nav a:hover, .icon-action:hover { background: #303030; color: #fff; }
+.avatar, .person-avatar { background: #e8e8e8; color: #111; }
+.secure-pill { color: #555; }
+.secure-pill span { background: #111; box-shadow: 0 0 0 3px #1111111b; }
+.button-dark { background: #050505; color: #fff; }
+.button-dark:hover { background: #292929; }
+.button-outline, .button-quiet, .sort-button, .page-button { color: #111; border-color: #d4d4d4; background: #fff; }
+.button-outline:hover, .button-quiet:hover, .sort-button:hover, .page-button:hover:not(:disabled) { background: #f0f0f0; border-color: #999; }
+.button-danger { background: #fff; border-color: #aaa; color: #111; }
+.button-danger:hover { background: #eee; }
+.eyebrow, .top-label, .top-current, .topbar, .table-summary span { color: #666; }
+.event-context { background: #f0f0f0; border-color: #d6d6d6; color: #444; }
+.event-context strong, .event-context button { color: #111; }
+.event-context-dot { background: #111; }
+.person-avatar { background: #ededed; }
+.contact-cell, .event-name, .participant-cell strong, .filter-select select { color: #111 !important; }
+.status-confirmed, .status-pending, .status-cancelled, .attendance-pill, .attendance-pill.is-attended { color: #111; background: #eee; }
+.status-pill i, .attendance-pill i { background: #111; }
+.row-action, .small-link, .event-open, .info-link, .ticket-link, .file-answer { color: #111; }
+.row-action:hover { background: #eee; }
+.notice-error, .notice-success { background: #f1f1f1; color: #111; border-color: #d4d4d4; }
+.event-accent, .accent-0 { background: linear-gradient(115deg, #090909, #3a3a3a); color: #fff; }
+.accent-1 { background: linear-gradient(115deg, #454545, #858585); color: #fff; }
+.accent-2 { background: linear-gradient(115deg, #d9d9d9, #f3f3f3); color: #111; }
+.event-meta svg, .event-shortcuts>a>span { color: #111; }
+.event-shortcuts>a>span { background: #eee; }
+.event-tabs a.active { color: #111; border-color: #111; }
+.event-tabs a:hover { color: #111; }
+.login-art { background: radial-gradient(ellipse at 85% 90%, #ffffff18, transparent 44%), linear-gradient(145deg, #050505, #292929 70%); color: #fff; }
+.login-art:after { border-color: #ffffff29; box-shadow: 0 0 0 45px #ffffff0b, 0 0 0 100px #ffffff08; }
+.login-message h1, .login-brand, .login-art-footer { color: #fff; }
+.login-message h1 em, .login-stats strong { color: #ddd; }
+.login-message>p, .login-stats span, .eyebrow.light { color: #c2c2c2; }
+.login-panel-inner>.eyebrow, .mobile-brand { color: #222; }
+.login-form input:focus, .password-wrap:focus-within { border-color: #111; }
+.login-form input:focus { outline: 0; }
+.login-security, .login-help { color: #777; }
+.ticket-brand, .ticket-person b { color: #111; }
+.ticket-top { background: #080808; color: #fff; }
+.ticket-top .eyebrow, .ticket-top p { color: #ccc; }
+.ticket-foot { color: #777; }
+.profile-avatar, .qr-placeholder, .builder-question, .builder-grid input:focus, .builder-grid select:focus { background: #f0f0f0; color: #111; }
+.profile-avatar, .card-icon { color: #111; }
+.event-stat-row strong { color: #111; }
+.event-stat-row span, .event-meta, .event-heading p { color: #666; }
+.activity-dot { background: #777; border-color: #e5e5e5; }
+.builder-number, .builder-options small { color: #777; }
+.delete-question { background: #eee; color: #111; }
+.required-toggle input { accent-color: #111; }
+.notice, .profile-error p, .error-message { color: #111 !important; }
+
+@media (max-width: 820px) {
+  .mobile-brand { color: #111; }
+}
