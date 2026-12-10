@@ -19,12 +19,13 @@ export async function POST(request: Request) {
   const name = cleanString(body.name, 200);
   const date = cleanString(body.date, 10);
   const venue = cleanString(body.venue, 300);
+  const bibEnabled = body.bibEnabled === true;
   const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00.000Z`) : null;
   if (!name || !venue || !parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
     return NextResponse.json({ error: "Enter an event name, valid date, and venue." }, { status: 400 });
   }
   const id = randomUUID();
-  db.prepare("INSERT INTO events(id,name,date,venue,questions,waiver_version,active) VALUES(?,?,?,?,?,?,1)")
-    .run(id, name, date, venue, "[]", "v1");
-  return NextResponse.json({ event: { id, name, date, venue } }, { status: 201, headers: { "Cache-Control": "no-store" } });
+  db.prepare("INSERT INTO events(id,name,date,venue,questions,waiver_version,bib_enabled,active) VALUES(?,?,?,?,?,?,?,1)")
+    .run(id, name, date, venue, "[]", "v1", bibEnabled ? 1 : 0);
+  return NextResponse.json({ event: { id, name, date, venue, bibEnabled } }, { status: 201, headers: { "Cache-Control": "no-store" } });
 }

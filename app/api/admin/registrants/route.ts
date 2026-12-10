@@ -25,9 +25,9 @@ export async function GET(request: Request) {
   if (["Confirmed", "Pending", "Cancelled"].includes(status)) { clauses.push("status = ?"); values.push(status); }
   if (["Attended", "Not attended"].includes(attendance)) { clauses.push("attendance = ?"); values.push(attendance); }
   if (search) {
-    clauses.push("(full_name LIKE ? OR email LIKE ? OR reference LIKE ?)");
+    clauses.push("(full_name LIKE ? OR email LIKE ? OR reference LIKE ? OR bib_number LIKE ?)");
     const like = `%${search}%`;
-    values.push(like, like, like);
+    values.push(like, like, like, like);
   }
   const where = clauses.join(" AND ");
   const count = db.prepare(`SELECT COUNT(*) AS count FROM registrants WHERE ${where}`).get(...values) as { count: number };
@@ -45,11 +45,14 @@ export async function POST(request: Request) {
     const fullName = cleanString(body.fullName, 200);
     const email = cleanString(body.email, 254).toLowerCase();
     const phone = cleanString(body.phone, 60);
+    const bibNumber = cleanString(body.bibNumber, 40);
     if (!eventId || !fullName || !validEmail(email) || !phone) return NextResponse.json({ error: "Choose an event and enter a name, valid email, and contact number." }, { status: 400 });
-    const event = db.prepare("SELECT id,questions,waiver_version FROM events WHERE id=? AND active=1").get(eventId) as { id: string; questions: string; waiver_version: string } | undefined;
+    const event = db.prepare("SELECT id,questions,waiver_version,bib_enabled FROM events WHERE id=? AND active=1").get(eventId) as { id: string; questions: string; waiver_version: string; bib_enabled: number } | undefined;
     if (!event) return NextResponse.json({ error: "Select an active event." }, { status: 400 });
+    if (bibNumber && event.bib_enabled !== 1) return NextResponse.json({ error: "Enable bib numbers in this event’s settings before assigning one." }, { status: 400 });
     const duplicate = db.prepare("SELECT 1 FROM registrants WHERE event_id=? AND lower(email)=lower(?) AND deleted_at IS NULL").get(eventId, email);
     if (duplicate) return NextResponse.json({ error: "This email already has a registration for the selected event." }, { status: 409 });
+    if (bibNumber && db.prepare("SELECT 1 FROM registrants WHERE event_id=? AND lower(bib_number)=lower(?) AND deleted_at IS NULL").get(eventId, bibNumber)) return NextResponse.json({ error: "This bib number is already assigned for the selected event." }, { status: 409 });
     const questions = JSON.parse(event.questions) as Omit<AnswerSnapshot, "answer">[];
     const inputAnswers = Array.isArray(body.answers) ? body.answers : [];
     const answers: AnswerSnapshot[] = questions.map((question) => {
@@ -62,9 +65,9 @@ export async function POST(request: Request) {
     let reference = "";
     do { reference = `HYV-${year}-${Math.floor(100000 + Math.random() * 900000)}`; } while (db.prepare("SELECT 1 FROM registrants WHERE reference=?").get(reference));
     const now = new Date().toISOString();
-    db.prepare(`INSERT INTO registrants(id,reference,event_id,full_name,email,phone,date_of_birth,gender,address,registered_at,status,attendance,invitation_token,answers,waiver_accepted,waiver_version,waiver_accepted_at,signature)
-      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(id, reference, eventId, fullName, email, phone, cleanString(body.dateOfBirth, 20), cleanString(body.gender, 80), cleanString(body.address, 500), now, "Pending", "Not attended", randomUUID(), JSON.stringify(answers), 0, event.waiver_version, null, "");
-    writeAudit(id, eventId, "Registrant manually added", ["fullName", "email", "phone"], admin.email);
+    db.prepare(`INSERT INTO registrants(id,reference,event_id,full_name,email,phone,date_of_birth,gender,address,registered_at,status,attendance,bib_number,invitation_token,answers,waiver_accepted,waiver_version,waiver_accepted_at,signature)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(id, reference, eventId, fullName, email, phone, cleanString(body.dateOfBirth, 20), cleanString(body.gender, 80), cleanString(body.address, 500), now, "Pending", "Not attended", bibNumber, randomUUID(), JSON.stringify(answers), 0, event.waiver_version, null, "");
+    writeAudit(id, eventId, "Registrant manually added", ["fullName", "email", "phone", ...(bibNumber ? ["bibNumber"] : [])], admin.email);
     const row = db.prepare("SELECT * FROM registrants WHERE id=?").get(id) as Record<string, unknown>;
     return NextResponse.json({ registrant: toRegistrant(row) }, { status: 201 });
   } catch {

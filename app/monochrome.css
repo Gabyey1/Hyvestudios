@@ -73,3 +73,101 @@ html, body { background: #f5f5f5; color: #111; }
 @media (max-width: 820px) {
   .mobile-brand { color: #111; }
 }
+
+.page-heading-actions, .event-heading-actions { display: flex; align-items: center; gap: 9px; }
+.checkin-camera { display: block; width: 100%; max-height: 300px; min-height: 180px; margin: 12px 0; border-radius: 8px; background: #111; object-fit: cover; }
+.qr-checkin-modal { width: min(560px,100%); max-height: calc(100dvh - 28px); }
+.checkin-manual { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: end; margin-top: 18px; }
+.checkin-manual label { display: grid; gap: 7px; color: #555; font-size: 11px; font-weight: 700; }
+.checkin-manual input { min-height: 40px; border: 1px solid #ddd; border-radius: 6px; padding: 9px 11px; color: #111; background: #fff; }
+.checkin-result { display: flex; align-items: center; gap: 12px; padding: 13px; margin: 12px 0; border: 1px solid #ccc; border-radius: 8px; background: #f1f1f1; color: #111; }
+.checkin-result div { display: grid; gap: 4px; }
+.checkin-result span { color: #555; font-size: 11px; }
+.already-checked { background: #fff; }
+.checkin-event-picker, .checkin-bib-field { display: grid; gap: 7px; color: #444; font-size: 11px; font-weight: 700; }
+.checkin-event-picker select, .checkin-bib-field input { min-height: 40px; padding: 9px 11px; border: 1px solid #ddd; border-radius: 6px; color: #111; background: #fff; }
+.checkin-event-picker small, .checkin-bib-field small { color: #777; font-size: 10px; font-weight: 400; }
+.checkin-registrant { display: grid; gap: 13px; margin-top: 15px; }
+.checkin-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.checkin-detail-grid>span { display: grid; gap: 4px; padding: 10px; border: 1px solid #e4e4e4; border-radius: 6px; color: #777; font-size: 9px; text-transform: uppercase; }
+.checkin-detail-grid strong { color: #111; font-size: 11px; text-transform: none; overflow-wrap: anywhere; }
+.checkin-confirm { width: 100%; min-height: 46px; }
+.bib-toggle, .event-bib-toggle { display: flex !important; align-items: flex-start; gap: 10px !important; padding: 12px; border: 1px solid #ddd; border-radius: 7px; background: #fafafa; }
+.bib-toggle>input, .event-bib-toggle>input { flex: none; width: 16px !important; min-height: 16px !important; height: 16px; margin: 2px 0 0; accent-color: #111; }
+.bib-toggle>span, .event-bib-toggle>span { display: grid; gap: 4px; }
+.bib-toggle strong, .event-bib-toggle strong { color: #111; font-size: 11px; }
+.bib-toggle small, .event-bib-toggle small { color: #666; font-size: 10px; font-weight: 400; }
+
+.registration-page { min-height: 100vh; padding: 24px 18px 40px; background: #f5f5f5; color: #111; }
+.registration-header { width: min(820px,100%); margin: 0 auto 38px; display: flex; justify-content: space-between; align-items: center; color: #666; font-size: 9px; font-weight: 800; letter-spacing: 1.4px; }
+.registration-brand { display: flex; align-items: center; gap: 9px; color: #111; font-size: 12px; }
+.registration-brand:first-letter { display: grid; }
+.registration-hero { width: min(820px,100%); margin: 0 auto 22px; padding: 27px 30px; border-radius: 11px; background: #080808; color: #fff; }
+.registration-hero .eyebrow { color: #bbb; }
+.registration-hero h1 { margin: 7px 0 12px; font-size: clamp(28px,5vw,40px); }
+.registration-hero>p { margin: 14px 0 0; color: #ccc; font-size: 12px; }
+.registration-event-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: #ddd; font-size: 12px; }
+.registration-event-meta span { display: flex; align-items: center; gap: 6px; }
+.registration-form { width: min(820px,100%); margin: auto; display: grid; gap: 14px; }
+.registration-card { padding: 23px; border: 1px solid #e2e2e2; border-radius: 10px; background: #fff; }
+.registration-card h2 { margin-bottom: 16px; }
+.registration-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.registration-grid label, .registration-question, .registration-signature { display: grid; gap: 7px; color: #444; font-size: 11px; font-weight: 700; }
+.registration-grid input, .registration-grid textarea, .registration-question>input, .registration-question>textarea, .registration-question>select, .registration-signature input { width: 100%; min-height: 40px; padding: 9px 11px; border: 1px solid #ddd; border-radius: 6px; background: #fff; color: #111; font-size: 12px; }
+.registration-grid textarea, .registration-question>textarea { resize: vertical; }
+.registration-span-two { grid-column: 1 / -1; }
+.registration-questions, .registration-waivers { display: grid; gap: 13px; }
+.registration-question { padding: 13px; border: 1px solid #e5e5e5; border-radius: 7px; }
+.registration-question>span { color: #222; }
+.registration-question>span b { color: #666; font-size: 9px; text-transform: uppercase; }
+.registration-question small { color: #777; font-size: 10px; font-weight: 400; }
+.registration-options { display: grid; gap: 8px; }
+.registration-options label, .registration-waiver>label { display: flex; align-items: flex-start; gap: 8px; color: #333; font-size: 11px; font-weight: 500; }
+.registration-options input, .registration-waiver input { margin: 1px 0 0; accent-color: #111; }
+.registration-waiver { padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+.registration-waiver h3 { margin: 6px 0 8px; font-size: 15px; }
+.registration-waiver>p { max-height: 220px; overflow: auto; margin-bottom: 13px; white-space: pre-wrap; color: #444; font-size: 12px; }
+.waiver-version { color: #666; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+.registration-signature { margin-top: 16px; }
+.registration-submit { justify-self: end; min-width: 210px; }
+.registration-privacy, .registration-footer { color: #777; text-align: center; font-size: 10px; }
+.registration-footer { width: min(820px,100%); margin: 28px auto 0; letter-spacing: 1.4px; }
+
+.ticket-qr-card { width: min(680px,100%); overflow: hidden; border: 1px solid #e2e2e2; border-radius: 12px; background: #fff; box-shadow: 0 14px 36px #0000000d; }
+.ticket-qr-wrap { display: grid; justify-items: center; gap: 16px; padding: 25px; border-bottom: 1px solid #eee; }
+.ticket-qr-image { width: min(250px,100%); height: auto; image-rendering: pixelated; }
+.ticket-instruction { display: flex; align-items: center; gap: 11px; width: min(460px,100%); padding: 13px 15px; border: 1px solid #ddd; border-radius: 8px; background: #f4f4f4; }
+.ticket-instruction p { display: grid; gap: 3px; margin: 0; }
+.ticket-instruction span { color: #555; font-size: 11px; }
+.ticket-details { padding: 22px 25px; border-bottom: 1px solid #eee; }
+.ticket-details:last-of-type { border-bottom: 0; }
+.ticket-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.ticket-info { min-width: 0; display: grid; gap: 4px; }
+.ticket-info span, .ticket-signature span { color: #777; font-size: 9px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+.ticket-info strong { overflow-wrap: anywhere; font-size: 12px; font-weight: 600; }
+.ticket-answers { display: grid; gap: 10px; }
+.ticket-answers article { display: grid; gap: 5px; padding: 12px; border: 1px solid #e5e5e5; border-radius: 7px; }
+.ticket-answers article>span, .ticket-answers article>small { color: #777; font-size: 9px; text-transform: uppercase; letter-spacing: .6px; }
+.ticket-answers article>strong { font-size: 12px; }
+.ticket-answers article>p { margin: 0; color: #444; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ticket-answers article>a { display: flex; align-items: center; color: #111; font-size: 12px; text-decoration: underline; }
+.ticket-waiver-text { max-height: 200px; overflow: auto; }
+.ticket-signature { display: grid; gap: 4px; margin-top: 14px; }
+
+@media (max-width: 600px) {
+  .page-heading-actions, .event-heading-actions { width: 100%; flex-wrap: wrap; }
+  .page-heading-actions>.button, .event-heading-actions>.button { flex: 1; }
+  .registration-page { padding: 18px 12px 30px; }
+  .registration-header { margin-bottom: 24px; }
+  .registration-hero { padding: 22px 19px; }
+  .registration-card { padding: 17px; }
+  .registration-grid, .ticket-info-grid { grid-template-columns: 1fr; }
+  .registration-span-two { grid-column: auto; }
+  .registration-submit { width: 100%; }
+  .ticket-details { padding: 18px; }
+  .ticket-qr-wrap { padding: 19px; }
+  .checkin-manual { grid-template-columns: 1fr; }
+  .checkin-detail-grid { grid-template-columns: 1fr; }
+  .modal-backdrop:has(.qr-checkin-modal) { padding: 8px; }
+  .qr-checkin-modal { width: 100%; max-height: calc(100dvh - 16px); padding: 16px; }
+}

@@ -19,7 +19,7 @@ export function CreateEventButton() {
       const response = await fetch("/api/admin/events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: form.get("name"), date: form.get("date"), venue: form.get("venue") }),
+        body: JSON.stringify({ name: form.get("name"), date: form.get("date"), venue: form.get("venue"), bibEnabled: form.get("bibEnabled") === "on" }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "Could not create the event.");
@@ -43,6 +43,7 @@ export function CreateEventButton() {
           <label>Event name<input name="name" required maxLength={200} autoFocus placeholder="e.g. Community Fun Run"/></label>
           <label>Date<input name="date" type="date" required/></label>
           <label>Venue<input name="venue" required maxLength={300} placeholder="Event location"/></label>
+          <label className="event-bib-toggle"><input type="checkbox" name="bibEnabled"/><span><strong>Enable bib numbers</strong><small>Admins can assign one unique bib number to each participant in this event.</small></span></label>
           {error && <p className="form-error" role="alert">{error}</p>}
           <div className="modal-actions"><button type="button" className="button button-quiet" onClick={() => setOpen(false)}>Cancel</button><button className="button button-dark" disabled={saving}>{saving ? "Creating…" : "Create event"}</button></div>
         </form>

@@ -25,8 +25,8 @@ export async function PATCH(request: Request, context: Context) {
   const current = db.prepare("SELECT * FROM registrants WHERE id=? AND deleted_at IS NULL").get(id) as Record<string, unknown> | undefined;
   if (!current) return NextResponse.json({ error: "Registrant not found." }, { status: 404 });
   const fields: [string, string][] = [];
-  const textFields: Record<string, number> = { fullName: 200, email: 254, phone: 60, dateOfBirth: 20, gender: 80, address: 500 };
-  const dbFields: Record<string, string> = { fullName: "full_name", email: "email", phone: "phone", dateOfBirth: "date_of_birth", gender: "gender", address: "address" };
+  const textFields: Record<string, number> = { fullName: 200, email: 254, phone: 60, dateOfBirth: 20, gender: 80, address: 500, bibNumber: 40 };
+  const dbFields: Record<string, string> = { fullName: "full_name", email: "email", phone: "phone", dateOfBirth: "date_of_birth", gender: "gender", address: "address", bibNumber: "bib_number" };
   for (const [key, max] of Object.entries(textFields)) {
     if (Object.hasOwn(body, key)) {
       const value = cleanString(body[key], max);
@@ -70,6 +70,13 @@ export async function PATCH(request: Request, context: Context) {
     const email = String(fields.find(([key]) => key === "email")?.[1]);
     const dupe = db.prepare("SELECT 1 FROM registrants WHERE event_id=? AND lower(email)=lower(?) AND id<>? AND deleted_at IS NULL").get(String(current.event_id), email, id);
     if (dupe) return NextResponse.json({ error: "This email already has a registration for the event." }, { status: 409 });
+  }
+  if (fields.some(([key, value]) => key === "bib_number" && value)) {
+    const event = db.prepare("SELECT bib_enabled FROM events WHERE id=? AND active=1").get(String(current.event_id)) as { bib_enabled: number } | undefined;
+    if (event?.bib_enabled !== 1) return NextResponse.json({ error: "Enable bib numbers in this event’s settings before assigning one." }, { status: 400 });
+    const bib = String(fields.find(([key]) => key === "bib_number")?.[1]);
+    const duplicate = db.prepare("SELECT 1 FROM registrants WHERE event_id=? AND lower(bib_number)=lower(?) AND id<>? AND deleted_at IS NULL").get(String(current.event_id), bib, id);
+    if (duplicate) return NextResponse.json({ error: "This bib number is already assigned for the event." }, { status: 409 });
   }
   const attendance = fields.find(([key]) => key === "attendance")?.[1];
   const status = fields.find(([key]) => key === "status")?.[1];
