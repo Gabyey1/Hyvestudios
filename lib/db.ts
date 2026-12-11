@@ -10,8 +10,12 @@ declare global {
 }
 
 function initDb() {
-  mkdirSync(path.join(process.cwd(), "var"), { recursive: true });
-  const db = new DatabaseSync(path.join(process.cwd(), "var", "hyvestudio.sqlite"));
+  // Vercel Functions have a read-only application filesystem. Use /tmp so a
+  // preview can be exercised without failing at startup; this is intentionally
+  // ephemeral and must be replaced with managed storage for real registrations.
+  const dbDirectory = process.env.VERCEL ? "/tmp" : path.join(process.cwd(), "var");
+  if (dbDirectory !== "/tmp") mkdirSync(dbDirectory, { recursive: true });
+  const db = new DatabaseSync(path.join(dbDirectory, "hyvestudio.sqlite"));
   db.exec("PRAGMA busy_timeout = 10000; PRAGMA foreign_keys = ON;");
   db.exec(`
     CREATE TABLE IF NOT EXISTS events (
